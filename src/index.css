@@ -45,6 +45,11 @@ form{display:flex;border-bottom:1px solid var(--fg);margin-bottom:.6rem}input,bu
 .tool{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px dashed #fff6}.tool b{color:var(--ac)}
 footer{width:100%!important;margin-top:auto;padding-top:2rem;border-top:1px solid #fff3;display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between}
 #s6{justify-content:flex-end;padding-bottom:2rem}#s6>div{margin-bottom:5rem}
+#s6 .social-links{display:flex;align-items:center;flex-wrap:wrap;gap:.85rem;margin-top:1.5rem}
+#s6 .social-links a{display:inline-flex;flex:0 0 3rem;width:3rem;height:3rem;align-items:center;justify-content:center;border:1px solid #fff3;border-radius:50%;color:var(--ac);transition:color .2s,border-color .2s,background-color .2s,transform .2s}
+#s6 .social-links a:hover{color:var(--fg);border-color:var(--ac);background:#ffffff12;transform:translateY(-3px)}
+#s6 .social-links svg{display:block;width:1.35rem;height:1.35rem}
+#s6 .social-links .tryhackme-link svg{width:1.7rem;height:1.7rem}
 @media(min-width:801px){#s1{align-items:flex-end}}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}header nav{width:100%;justify-content:space-between;gap:.5rem}section{justify-content:flex-end}#s0,#s1,#s4{padding-top:45vh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
@@ -55,6 +60,12 @@ footer{width:100%!important;margin-top:auto;padding-top:2rem;border-top:1px soli
 .role{position:relative;padding-bottom:2.2rem}.role::before{content:"";position:absolute;left:calc(-2rem - 5px);top:.7rem;width:9px;height:9px;border-radius:50%;background:var(--ac)}
 .role h3,.cols h3{font-size:1.7rem;margin-bottom:.2rem}
 .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5rem}.cols>div>p{border-top:1px solid #a3243b40;padding-top:.8rem}.cols b{color:var(--fg);display:block}
+.education-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:.75rem 0 1.25rem}
+.education-logos a{display:flex;min-width:0;align-items:center;gap:.6rem;color:var(--fg);text-decoration:none}
+.education-logos img{display:block;flex:0 0 3.5rem;width:3.5rem;height:3.5rem;object-fit:contain;filter:brightness(0) saturate(100%);opacity:.82;transition:opacity .2s,transform .2s}
+.education-logos span{font-size:.82rem;font-weight:600;line-height:1.25;color:var(--dim);transition:color .2s}
+.education-logos a:hover img{filter:none;opacity:1;transform:scale(1.05)}
+.education-logos a:hover span{color:var(--ac)}
 @media(max-width:800px){.cols{grid-template-columns:1fr}header nav{overflow-x:auto;justify-content:flex-start!important;gap:1.1rem!important}#s2{padding-top:8rem}}
 
 main{position:static}

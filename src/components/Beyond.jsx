@@ -1,8 +1,19 @@
+import nstLogo from '../logos/NST Logo.svg';
+import ruLogo from '../logos/RU Logo.svg';
+
 export default function Beyond() {
   return (
 <section id="s5" data-w="5"><h2>Learning and beyond</h2>
 <div className="cols"><div><h3>Education</h3>
-<p><b>B.Tech, Computer Science and AI</b>Newton School of Technology, Rishihood University, 2025 to 2029</p>
+<p><b>B.Tech, Computer Science and AI</b>2025 to 2029</p>
+<div className="education-logos" role="group" aria-label="University websites">
+<a href="https://www.newtonschool.co/newton-school-of-technology-nst/home" target="_blank" rel="noopener noreferrer">
+<img src={nstLogo} alt=""/><span>Newton School of Technology</span>
+</a>
+<a href="https://rishihood.edu.in/" target="_blank" rel="noopener noreferrer">
+<img src={ruLogo} alt=""/><span>Rishihood University</span>
+</a>
+</div>
 <p><b>Class XII</b>Krist Jayanti School, 2024 to 2025</p>
 <p><b>Class X</b>Krist Jayanti School, 2022 to 2023</p>
 </div>
