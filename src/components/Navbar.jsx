@@ -1,5 +1,47 @@
+import { useEffect, useState } from 'react';
+
 export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <header><a href="#s0">Poorvansh Tonk</a><nav aria-label="Main"><a href="#s1">About</a><a href="#s2">Journey</a><a href="#s3">Work</a><a href="#s4">Toolkit</a><a href="#s5">Beyond</a><a href="#s6">Contact</a></nav></header>
+    <header className={menuOpen ? 'menu-open' : ''}>
+      <a className="site-brand" href="#s0" onClick={closeMenu}>
+        <span>Poorvansh Tonk</span>
+      </a>
+      <button
+        className="menu-toggle"
+        type="button"
+        aria-controls="site-navigation"
+        aria-expanded={menuOpen}
+        aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          {menuOpen
+            ? <path d="m6 6 12 12M18 6 6 18" />
+            : <path d="M4 7h16M4 12h16M4 17h16" />}
+        </svg>
+        <span>{menuOpen ? 'Close' : 'Menu'}</span>
+      </button>
+      <nav id="site-navigation" aria-label="Main">
+        <a href="#s1" onClick={closeMenu}>About</a>
+        <a href="#s2" onClick={closeMenu}>Journey</a>
+        <a href="#s3" onClick={closeMenu}>Work</a>
+        <a href="#s4" onClick={closeMenu}>Toolkit</a>
+        <a href="#s5" onClick={closeMenu}>Beyond</a>
+        <a href="#s6" onClick={closeMenu}>Contact</a>
+      </nav>
+    </header>
   );
 }

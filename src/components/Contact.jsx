@@ -22,7 +22,17 @@ export default function Contact() {
 </a>
 </div>
 </div>
-<footer><span>© 2026 Poorvansh Tonk</span><a href="https://collabrio.in" target="_blank" rel="noopener">collabrio.in</a><a href="#s0">Back to top</a></footer>
+<footer>
+<span>© 2026 Poorvansh Tonk</span>
+<div className="footer-actions">
+<a href="https://collabrio.in" target="_blank" rel="noopener noreferrer">collabrio.in
+<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M12 9v4H3V4h4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+</a>
+<a href="#s0">Back to top
+<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13V3m-4 4 4-4 4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+</a>
+</div>
+</footer>
 </section>
   );
 }
