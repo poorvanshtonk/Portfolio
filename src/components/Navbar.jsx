@@ -52,6 +52,7 @@ export default function Navbar() {
         <a href="#s4" onClick={closeMenu}>Toolkit</a>
         <a href="#s5" onClick={closeMenu}>Beyond</a>
         <a href="#s6" onClick={closeMenu}>Contact</a>
+        <a className="nav-resume" href="/Poorvansh_Tonk_Resume.pdf" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>Resume</a>
       </nav>
       <span className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
     </header>

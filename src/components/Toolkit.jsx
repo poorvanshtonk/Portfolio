@@ -153,27 +153,48 @@ function SkillIcon({ item }) {
 
 export default function Toolkit() {
   const [active, setActive] = useState('all');
+  const [filterOpen, setFilterOpen] = useState(false);
   const visible = active === 'all' ? GROUPS : GROUPS.filter((g) => g.track === active);
+  const activeFilter = FILTERS.find((f) => f.id === active);
+
+  const selectFilter = (id) => {
+    setActive(id);
+    setFilterOpen(false);
+  };
 
   return (
 <section id="s4" data-w="4">
   <div className="tk-shell">
     <div className="tk-top">
       <h2>The toolkit</h2>
-      <div className="tk-tabs" role="tablist" aria-label="Filter toolkit categories">
-        {FILTERS.map((f) => (
-          <button
-            key={f.id}
-            type="button"
-            role="tab"
-            aria-selected={active === f.id}
-            className={active === f.id ? 'on' : ''}
-            onClick={() => setActive(f.id)}
-          >
-            <span>{f.label}</span>
-            <em>{f.count}</em>
-          </button>
-        ))}
+      <div className="tk-filter-wrap">
+        <button
+          type="button"
+          className={`tk-filter-toggle${filterOpen || active !== 'all' ? ' on' : ''}`}
+          aria-expanded={filterOpen}
+          aria-label="Filter toolkit categories"
+          onClick={() => setFilterOpen((o) => !o)}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 6h16M7 12h10M10 18h4" />
+          </svg>
+          {active !== 'all' && <span className="tk-filter-badge">{activeFilter?.label}</span>}
+        </button>
+        <div className={`tk-tabs${filterOpen ? ' tk-tabs--open' : ''}`} role="tablist" aria-label="Filter toolkit categories">
+          {FILTERS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              role="tab"
+              aria-selected={active === f.id}
+              className={active === f.id ? 'on' : ''}
+              onClick={() => selectFilter(f.id)}
+            >
+              <span>{f.label}</span>
+              <em>{f.count}</em>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
 

@@ -15,7 +15,7 @@ export function useParticles(ref) {
 
 const ren=renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=14;
-const N=innerWidth<800?11000:24000,TAU=6.2832;
+const N=innerWidth<800?3600:24000,TAU=6.2832;
 let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const J=a=>(R()-.5)*a;
 const make=f=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++)a.set(f(i,i/N),i*3);return a};
@@ -48,17 +48,21 @@ fragmentShader:`uniform vec3 c1,c2;uniform float o;varying float v,d;
 void main(){float a=smoothstep(.5,.1,length(gl_PointCoord-.5));gl_FragColor=vec4(mix(c1,c2,step(.72,v)),a*(1.-d*.75)*o);}`});
 const pts=new THREE.Points(geo,M),g=new THREE.Group();g.add(pts);scene.add(g);
 M.blending=THREE.NormalBlending;
-let wide=true,mx=0,my=0,cur=0,seg=0,last=0,x=0;
-const size=()=>{wide=innerWidth>800;const r=Math.min(devicePixelRatio,2);ren.setPixelRatio(r);ren.setSize(innerWidth,innerHeight,false);U.px.value=r*innerHeight/800;cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
+let wide=true,cur=0,seg=0,last=0,x=0,lastNear=-1;
+const size=()=>{wide=innerWidth>800;const r=wide?Math.min(devicePixelRatio,2):1;ren.setPixelRatio(r);ren.setSize(innerWidth,innerHeight,false);U.px.value=r*innerHeight/800;cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
 size();on('resize',size);
 on('pointermove',e=>{if(e.pointerType==='mouse')U.mouse.value.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2)});
 const order=[0,1,3,4,2,5,7],css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+const syncColors=()=>{U.c1.value.set(css('--fg'));U.c2.value.set(css('--p2'))};
+syncColors();
 (function frame(ms){
+  if(document.hidden){raf=requestAnimationFrame(frame);return}
   const t=still?0:ms/1000||0,dt=Math.min((ms-last)/1000||.016,.05);last=ms||0;
   cur=still?state.near:cur+(state.near-cur)*(1-Math.exp(-dt*2.6));
   const i=Math.min(5,Math.floor(cur));
   if(i!==seg){seg=i;A.array.set(shapes[order[i]]);B.array.set(shapes[order[i+1]]);A.needsUpdate=B.needsUpdate=true}
-  U.m.value=cur-i;U.t.value=t;U.c1.value.set(css('--fg'));U.c2.value.set(css('--p2'));
+  if(state.near!==lastNear){lastNear=state.near;syncColors()}
+  U.m.value=cur-i;U.t.value=t;
   U.o.value+=((state.near>=1&&state.near<=5?.07:.8)-U.o.value)*.08;
   const w=Math.tan(.3927)*14*cam.aspect,tx=wide?w*.46*(state.near===1?-1:1):0;
   x=still?tx:x+(tx-x)*.05;g.position.set(x,wide?0:2.4,0);

@@ -38,6 +38,9 @@ export default function Contact() {
   </nav>
   <div className="footer-actions">
     {/* <a href={`mailto:${EMAIL}`}>{EMAIL}</a> */}
+    <a href="/Poorvansh_Tonk_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M12 9v4H3V4h4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+    </a>
     <a href="https://collabrio.in" target="_blank" rel="noopener noreferrer">collabrio.in
       <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M12 9v4H3V4h4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
     </a>
